@@ -1,8 +1,8 @@
-<h1 align="center">Hi, I'm Sandesh Kandel 👋</h1>
+<h1 align="center">Sandesh Kandel</h1>
 
 <p align="center">
-  <b>AI Engineer · Agentic RAG · Python · Cloud &amp; DevOps</b><br>
-  Master's student at AUT (graduating 2026) · Auckland, New Zealand 🇳🇿
+  <b>AI Engineer building guideline-grounded AI that shows its evidence</b><br>
+  Research contract at the University of Auckland &nbsp;|&nbsp; Auckland, New Zealand
 </p>
 
 <p align="center">
@@ -12,112 +12,120 @@
 
 ---
 
-## 🧭 About me
+## What I'm working on now
 
-I build AI systems that **show their evidence and know when to stop**, and I have the delivery experience (CI/CD, containers, AWS) to get them running in real environments.
+- **University of Auckland, research contract (from November 2026).** I'm taking my master's prototype to a production-grade system: an assistant that helps pharmacists and clinicians review antipsychotic medicines for older adults with dementia, using one published guideline.
+- **INZCase.com, part-time Full Stack Engineer (since October 2025).** Application features, deployments and CI/CD.
+- **Outlier AI, freelance AI Evaluator.** Reviewing and scoring model outputs.
+- A journal manuscript on the prototype is in preparation.
 
-- 🎓 Finishing a **Master of Computer and Information Sciences** at Auckland University of Technology (2026)
-- ⚙️ **Part-time DevOps Engineer** at INZCase.com: application deployments and CI/CD workflows
-- 🔬 Dissertation: a **guideline-grounded RAG prototype** with human-in-the-loop review, citation checks and abstention
-- 🌱 Currently learning **LangChain, LangGraph and MCP** to build agentic applications people can trust
-- 🎯 Looking for **AI Engineer** and **AI Forward Deployed Engineer** roles in New Zealand
-
----
-
-## 🔬 Featured: Trustworthy RAG (Master's dissertation, 2026)
-
-A research prototype for human review of medication information, built around one question:
-**how does an AI system prove where its answer came from, and admit when it can't answer?**
-
-| Design principle | What it means |
-|---|---|
-| **Separate logic from language** | Deterministic guideline assessment is kept apart from LLM-written explanations |
-| **Attributed evidence** | Every claim is linked to separately attributed guideline sources |
-| **Citation checks** | Explanations are checked against the evidence they cite |
-| **Abstention** | The system declines to answer when evidence is missing |
-| **Human in the loop** | Missing information is flagged and a person confirms before anything proceeds |
-
-I am evaluating retrieval quality, explanation support and workflow failures.
-> ⚠️ This is an academic prototype. It is **not clinically validated** and does not prescribe or change medicines.
+I'm looking for **AI Engineer** and **AI Forward Deployed Engineer** roles in New Zealand.
 
 ---
 
-## 🛠️ Selected projects
+## Featured: Deprescribing Assistant (University of Auckland, 2026)
+
+Clinical tools can't let a language model make the decision. This system keeps the two jobs apart: deterministic rules, written from the guideline, decide the outcome. The model only explains it, and its text is shown only if it passes every check.
+
+```mermaid
+flowchart LR
+    A[Case facts] --> B[Privacy guard]
+    B --> C[Guideline rules decide]
+    C --> D[Model explains, citing passages]
+    D --> E{Verifier: 10 checks}
+    E -- pass --> F[Explanation shown]
+    E -- fail --> G[Rules' own explanation shown]
+```
+
+**How it's built**
+
+- **Rules decide, the model explains.** Outcomes, reasons and citations come only from tested rules. Missing facts are reported as missing and never guessed.
+- **A verifier that fails closed.** Ten checks on every explanation: citations must exist and come from the guideline, wording can't be stronger than the source, and no unrecorded fact can be stated as present or absent.
+- **Plug-in design.** Each medicine class is a module with its own knowledge pack of checksummed guideline passages, so new classes can be added without touching the core.
+- **Engineering quality:**
+  - FastAPI and Pydantic v2, `mypy --strict`
+  - 469 tests at 96% coverage
+  - CI with 9 required checks: lint, types, tests on Python 3.12 to 3.15, dependency audit, secret scan, Docker build and smoke test
+  - Multi-architecture images with provenance and an SBOM
+- **Model:** an open-weight model through Groq, behind a provider adapter that can be swapped. Every answer is audited, and case text is never stored.
+
+**Now building:** a chat workspace where clinicians describe a case in plain words, confirm the facts the model proposes (each linked to the words it came from), and ask follow-up questions answered only from the guideline. Deployment is on AWS.
+
+> Research prototype. It isn't clinically validated and uses synthetic data only. The code is private to the research project; I'm happy to walk through the design.
+
+---
+
+## Earlier: master's dissertation (AUT, 2026)
+
+The proof of concept for the project above: a retrieval-augmented system with human-in-the-loop review, citation checks and abstention when evidence is missing.
+
+- Moved from a simple retrieval baseline to hybrid retrieval (dense plus BM25, fused with reciprocal rank fusion), then to agentic, corrective retrieval.
+- Evaluated retrieval and faithfulness on synthetic cases I wrote: **hit rate 87.5%** and **MRR 0.75** at k=5, mean RAGAS faithfulness **0.78**, with 384 passing tests.
+
+---
+
+## Other projects
 
 | Project | What it does | Tech |
 |---|---|---|
-| **Guideline-Grounded RAG** (dissertation) | Human-in-the-loop review workflow with attributed evidence, citation checks and abstention | Python, RAG, LLMs |
-| **Camera Motion Classifier** | End-to-end preprocessing, training and evaluation pipeline; **88.1% test accuracy** | Python, PyTorch, BiLSTM |
-| **Flatmate Finance** | Shared-expense web app that tracks bills and calculates balances between flatmates, deployed with automated CI/CD (team project) | Next.js, AWS ECS, GitHub Actions |
-| **Smart Plant Monitor** | IoT pipeline for temperature, humidity, soil moisture and light with local logging, cloud sync, X.509-authenticated MQTT and recovery from network outages | AWS IoT Core, EC2, S3, MQTT, SQLite |
+| **Camera Motion Classifier** | End-to-end preprocessing, training and evaluation pipeline; 88.1% test accuracy | Python, PyTorch, BiLSTM |
+| **Flatmate Finance** | Shared-expense web app that tracks bills and balances between flatmates, deployed through automated CI/CD (team project) | Next.js, AWS ECS, GitHub Actions |
+| **Smart Plant Monitor** | IoT pipeline for temperature, humidity, soil moisture and light, with local logging, cloud sync, X.509-authenticated MQTT and recovery from network outages | AWS IoT Core, EC2, S3, MQTT, SQLite |
 
 ---
 
-## 💼 Experience
+## Experience
 
-**DevOps Engineer (part-time)**, INZCase.com · Oct 2025 – present
-Support application deployments and contribute to CI/CD workflows.
+**Research contractor, AI engineering**, University of Auckland | Nov 2026 to present
+Building a guideline-grounded clinical decision-support prototype from design to deployment.
 
-**Python &amp; Cloud Engineer**, Codekavya Technologies, Nepal · 2024
-Built Jenkins CI/CD pipelines for automated testing and deployment, Python automation for backend data processing, and scripts for server and cloud-resource management.
+**Full Stack Engineer (part-time)**, INZCase.com | Oct 2025 to present
+Application features, deployments and CI/CD workflows.
 
-**Python Developer Intern**, Codekavya Technologies, Nepal · 2024
+**AI Evaluator (freelance)**, Outlier AI
+Evaluating and scoring language model outputs.
+
+**Python and Cloud Engineer**, Codekavya Technologies, Nepal | 2024
+Jenkins CI/CD pipelines for automated testing and deployment, Python automation for backend data processing, and scripts for server and cloud resource management.
+
+**Python Developer Intern**, Codekavya Technologies, Nepal | 2024
 Backend modules following PEP 8, unit tests and debugging before deployment.
 
 ---
 
-## 🧰 Tech stack
+## Tech stack
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-![R](https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-
-| Area | Skills |
+| Area | Tools |
 |---|---|
-| **Languages** | Python, TypeScript, SQL, R, Bash |
-| **AI / ML** | RAG, PyTorch, TensorFlow, scikit-learn, model evaluation; *learning:* LangChain, LangGraph, MCP |
-| **Cloud &amp; DevOps** | AWS (ECS, EC2, S3, IoT Core), Docker, GitHub Actions, Jenkins, CI/CD, Linux |
-| **Backend &amp; Web** | REST APIs, Next.js, React, Node.js, unit testing |
+| **AI and LLMs** | RAG, hybrid retrieval (BM25, dense, RRF), LLM evaluation (RAGAS), verification and guardrails, Groq, PyTorch, scikit-learn; learning LangGraph and MCP |
+| **Backend** | Python, FastAPI, Pydantic, REST APIs, pytest, mypy, uv |
+| **Cloud and DevOps** | AWS (EC2, ECS, S3, IoT Core), Docker, GitHub Actions, Jenkins, Linux |
+| **Web** | TypeScript, Next.js, React, Node.js |
+| **Data** | SQL, PostgreSQL, SQLite, pandas, NumPy, R |
 
----
-
-## 🎓 Education
-
-- **Master of Computer and Information Sciences**, Auckland University of Technology (2026)
-- **Bachelor of Software Engineering**, Pokhara University, Nepal (2024) · Registered Software Engineer, Nepal Engineering Council
-
----
-
-## 📈 GitHub activity
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=SandeshSK10&show_icons=true&hide_border=true&count_private=false" alt="GitHub stats" height="160">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=SandeshSK10&layout=compact&hide_border=true" alt="Top languages" height="160">
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white" alt="AWS">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
 </p>
 
 ---
 
-## 🤝 Let's connect
+## Education
 
-I'm interested in **reliable AI, agentic systems, and taking AI from prototype to production**. If you're hiring, or working on trustworthy AI in New Zealand, I'd love to hear from you.
+- **Master of Computer and Information Sciences**, Auckland University of Technology (completed 2026)
+- **Bachelor of Software Engineering**, Pokhara University, Nepal (2024). Registered Software Engineer, Nepal Engineering Council
 
-📫 [LinkedIn](https://linkedin.com/in/sandesh-kandel-91b1b137b/) · ✉️ kandelsandesh241@gmail.com
+---
+
+## Get in touch
+
+I'm interested in reliable AI, agentic systems, and taking AI from prototype to production. If you're hiring or working on trustworthy AI in New Zealand, I'd like to hear from you.
+
+[LinkedIn](https://linkedin.com/in/sandesh-kandel-91b1b137b/) &nbsp;|&nbsp; kandelsandesh241@gmail.com
